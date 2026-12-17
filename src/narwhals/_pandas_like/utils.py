@@ -40,6 +40,7 @@ if TYPE_CHECKING:
     from pandas.core.dtypes.dtypes import BaseMaskedDtype
     from typing_extensions import TypeIs
 
+    from narwhals._arrow.typing import ChunkedArrayAny
     from narwhals._duration import IntervalUnit
     from narwhals._pandas_like.expr import PandasLikeExpr
     from narwhals._pandas_like.series import PandasLikeSeries
@@ -388,6 +389,14 @@ def iter_dtype_backends(
 
 def is_dtype_pyarrow(dtype: Any) -> TypeIs[pd.ArrowDtype]:
     return hasattr(pd, "ArrowDtype") and isinstance(dtype, pd.ArrowDtype)
+
+
+def pyarrow_chunked_array(native: Any) -> ChunkedArrayAny:
+    """Return the `pyarrow.ChunkedArray` backing a series with a PyArrow dtype."""
+    if PANDAS_VERSION < (2, 1):  # pragma: no cover
+        # `ArrowExtensionArray._pa_array` was called `_data` before pandas 2.1.
+        return native.array._data
+    return native.array._pa_array
 
 
 dtypes = Version.MAIN.dtypes

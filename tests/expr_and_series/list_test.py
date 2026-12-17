@@ -25,7 +25,7 @@ UNSUPPORTED_BACKENDS = ("dask",)
 
 def maybe_skip(constructor: Constructor | ConstructorEager) -> None:
     if "pandas" in str(constructor) and (
-        PANDAS_VERSION < PkgVersion("2.2") or PYARROW_VERSION == NOT_INSTALLED
+        PANDAS_VERSION < PkgVersion("2") or PYARROW_VERSION == NOT_INSTALLED
     ):
         reason = "pandas is too old or pyarrow not installed"
         pytest.skip(reason=reason)
